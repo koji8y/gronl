@@ -1,6 +1,6 @@
 [project]
 name = "gronl"
-version = "0.1.0"
+version = "0.2.0"
 description = "gron for JSONL: flatten the n-th line into json[n] assignments"
 readme = "README.md"
 license = "MIT"
