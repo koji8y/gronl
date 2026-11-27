@@ -1,7 +1,9 @@
 # gronl
 
-JSONL 用の [gron](https://github.com/tomnomnom/gron)。n 行目 (空行を除いて 0 から数える) の JSON を `json[n]` から始まる代入文に展開するので、
-どの記録のどのパスに値があるかを grep で探せる。標準ライブラリだけで動く。
+English | [日本語](README.ja.md)
+
+[gron](https://github.com/tomnomnom/gron) for JSONL. The JSON on line n (counted from 0, skipping blank lines) is flattened into assignments starting with `json[n]`,
+so you can grep for which record has a value at which path. Uses only the Python standard library.
 
 ```console
 $ printf '{"a":1}\n{"b":[true,null]}\n' | gronl
@@ -14,52 +16,52 @@ json[1].b[0] = true;
 json[1].b[1] = null;
 ```
 
-## インストール
+## Installation
 
 ```bash
-uv tool install .            # このディレクトリから PATH に gronl を入れる
-uv add git+<このリポジトリの URL>   # ほかのプロジェクトの依存に入れる (uv run gronl ...)
+uv tool install .                       # put gronl on your PATH from this directory
+uv add git+<URL of this repository>     # add it as a dependency of another project (uv run gronl ...)
 ```
 
-このディレクトリでは `uv run gronl` で使える。
+Inside this directory, run it with `uv run gronl`.
 
-## 使い方
+## Usage
 
 ```bash
 gronl x.jsonl | grep -i usage
-gronl --max-string 80 -r 10:20 logs/*.jsonl*     # 長い文字列を省略、10〜19 件目だけ
-gronl --per-file logs/*.jsonl | grep '\.status = 5'   # ファイルごとに json["FILE"][n]
-tail -n 5 x.jsonl | gronl -r 2:4                 # 標準入力から読む
+gronl --max-string 80 -r 10:20 logs/*.jsonl*          # truncate long strings; records 10-19 only
+gronl --per-file logs/*.jsonl | grep '\.status = 5'   # json["FILE"][n] for each file
+tail -n 5 x.jsonl | gronl -r 2:4                      # read from stdin
 ```
 
-| オプション | 意味 |
-|------------|------|
-| `--prefix PREFIX` | ルートの名前 (既定は `json`) |
-| `-r`, `--range A:B` | `A <= n < B` の行だけ出す (単独の `n` も可)。番号は元のまま |
-| `--max-string N` | N 文字より長い文字列を省略する |
-| `--no-sort` | キーをソートせず元の順で出す |
-| `--no-header` | `json = [];` のようなコンテナの行を出さない |
-| `--per-file` | ファイルごとに番号を 0 から振り直す (`json["FILE"][n]`) |
-| `--strict` | JSON として読めない行があれば、そこで終了ステータス 1 で止まる |
+| Option | Meaning |
+|--------|---------|
+| `--prefix PREFIX` | Root name (default: `json`) |
+| `-r`, `--range A:B` | Only lines with `A <= n < B` (or a single index `n`); indexes are kept |
+| `--max-string N` | Truncate strings longer than N characters |
+| `--no-sort` | Keep the original key order instead of sorting |
+| `--no-header` | Do not print container lines such as `json = [];` |
+| `--per-file` | Restart numbering at 0 for each file (`json["FILE"][n]`) |
+| `--strict` | Stop with exit status 1 at the first line that is not valid JSON |
 
-- `*.gz` はそのまま読める
-- 複数ファイルは通し番号。`--per-file` でファイルごとに 0 から振り直す
-- JSON として読めない行は標準エラーに `FILE:行番号` を出し、番号は消費して続ける (`--strict` で止める)
-- キーはソートする (`--no-sort` で元の順)。数値は元の表記のまま出す
+- `*.gz` files are read as is
+- Multiple files are numbered continuously; `--per-file` restarts at 0 for each file
+- A line that is not valid JSON is reported on stderr as `FILE:LINE`; its index is consumed and processing continues (`--strict` stops instead)
+- Keys are sorted (`--no-sort` keeps the original order). Numbers are printed exactly as written in the input
 
-## 開発
+## Development
 
 ```bash
 uv sync
 uv run pytest
 ```
 
-Go 版 gron が PATH にあれば、出力を比べるテストも動く (無ければスキップ)。
+If the Go version of gron is on your PATH, a test that compares outputs with it also runs (otherwise it is skipped).
 
-## 由来
+## Origin
 
-[llm_api_proxy_with_log](https://github.com/koji8y/llm_api_proxy_with_log) の `tools/gronl` から、`git subtree split` で履歴ごと切り出した。
+Split out, with its history, from `tools/gronl` in [llm_api_proxy_with_log](https://github.com/koji8y/llm_api_proxy_with_log) using `git subtree split`.
 
-## ライセンス
+## License
 
 [MIT](LICENSE)
