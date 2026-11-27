@@ -58,10 +58,6 @@ uv run pytest
 
 If the Go version of gron is on your PATH, a test that compares outputs with it also runs (otherwise it is skipped).
 
-## Origin
-
-Split out, with its history, from `tools/gronl` in [llm_api_proxy_with_log](https://github.com/koji8y/llm_api_proxy_with_log) using `git subtree split`.
-
 ## License
 
 [MIT](LICENSE)
