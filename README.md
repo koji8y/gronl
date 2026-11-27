@@ -59,3 +59,7 @@ Go 版 gron が PATH にあれば、出力を比べるテストも動く (無け
 ## 由来
 
 [llm_api_proxy_with_log](https://github.com/koji8y/llm_api_proxy_with_log) の `tools/gronl` から、`git subtree split` で履歴ごと切り出した。
+
+## ライセンス
+
+[MIT](LICENSE)
